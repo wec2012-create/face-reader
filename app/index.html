@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161615">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Face Reader">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Face Reader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="photo" hidden></canvas>
+  <canvas id="overlay" aria-hidden="true"></canvas>
+  <section id="home">
+    <img src="icon-180.png" alt="" width="84" height="84">
+    <h1>Face Reader</h1>
+    <p>Finds faces, guesses their expression, and recognises people you've added.</p>
+    <p id="install" class="note" hidden>Add this to your Home Screen first: tap Share, then Add to Home Screen, and open it from there. People you save here in Safari won't carry over.</p>
+    <button id="start" class="primary">Start camera</button>
+    <button id="pick">Use a photo</button>
+    <div id="loading" hidden>
+      <progress id="bar" max="1" value="0" aria-label="Download progress"></progress>
+      <p id="loadtext" role="status"></p>
+    </div>
+    <p id="error" role="alert"></p>
+    <p class="note">Everything is worked out on this phone. Pictures and face data are never uploaded.</p>
+  </section>
+</main>
+<footer id="controls" hidden>
+  <div id="chips" aria-label="Faces in view"></div>
+  <nav>
+    <button id="stop">Stop</button>
+    <button id="flip">Flip</button>
+    <button id="photobtn">Photo</button>
+    <button id="peoplebtn">People</button>
+  </nav>
+</footer>
+<button id="homepeople">People</button>
+<input id="file" type="file" accept="image/*" hidden>
+<input id="restorefile" type="file" accept=".json,application/json" hidden>
+<dialog id="sheet"><div id="sheetbody"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
